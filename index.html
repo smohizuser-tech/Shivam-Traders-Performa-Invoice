@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivam Traders | Performa Invoice Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">SHIVAM TRADERS</p>
+        <h1>Performa Invoice Generator</h1>
+        <p class="subheading">Create, edit, save and print professional invoices.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="newInvoiceBtn" class="button button-light">New invoice</button>
+        <button type="button" id="saveInvoiceBtn" class="button button-light">Save draft</button>
+        <button type="button" id="openInvoiceBtn" class="button button-light">Open draft</button>
+        <button type="button" id="printInvoiceBtn" class="button button-primary">Download PDF</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="editor panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Invoice information</h2></div>
+        </div>
+        <div class="form-grid">
+          <label>Invoice type
+            <select id="invoiceType"><option value="EPCG">EPCG</option><option value="GST">GST</option></select>
+          </label>
+          <label>Quotation number<input id="quoteNo" placeholder="e.g. DI/2026-12-001"></label>
+          <label>Quotation date<input id="quoteDate" type="date"></label>
+          <label>HSN code<input id="hsn" value="84479020"></label>
+        </div>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="step">02</span><h2>Seller details</h2></div>
+          <div class="form-grid">
+            <label class="full">Seller / company name<input id="sellerName" value="M/S. SHIVAM TRADERS"></label>
+            <label class="full">Seller address<textarea id="sellerAddress" rows="3" placeholder="Seller address"></textarea></label>
+            <label>Mobile<input id="sellerMobile" value=""></label>
+            <label>Email<input id="sellerEmail" value=""></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="step">03</span><h2>Buyer details</h2></div>
+          <div class="form-grid">
+            <label class="full">Buyer / company name<input id="buyerName" placeholder="Buyer name"></label>
+            <label class="full">Buyer address<textarea id="buyerAddress" rows="3" placeholder="Complete buyer address"></textarea></label>
+            <label>Contact person<input id="contactPerson"></label>
+            <label>Mobile number<input id="buyerMobile"></label>
+            <label class="full">Buyer GSTIN<input id="buyerGst"></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading section-heading-between">
+            <div><span class="step">04</span><h2>Machines / goods</h2></div>
+            <button type="button" id="addMachineBtn" class="button button-small button-outline">+ Add machine</button>
+          </div>
+          <div id="machineEditor" class="machine-editor-list"></div>
+          <p class="help-text">Add one row for each machine or product. Remove rows you do not need.</p>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="step">05</span><h2>Charges and taxes</h2></div>
+          <div class="form-grid">
+            <label>Freight amount (₹)<input id="freightAmount" type="number" min="0" step="0.01" value="0"></label>
+            <label>Custom duty (%)<input id="dutyRate" type="number" min="0" step="0.01" value="0"></label>
+            <label>Custom duty override (₹)<input id="dutyOverride" type="number" min="0" step="0.01" placeholder="Optional"></label>
+            <label>Clearing / transport (₹)<input id="clearingAmount" type="number" min="0" step="0.01" value="0"></label>
+            <label>CGST (%)<input id="cgstRate" type="number" min="0" step="0.01" value="9"></label>
+            <label>SGST (%)<input id="sgstRate" type="number" min="0" step="0.01" value="9"></label>
+            <label>Round off (₹)<input id="roundOff" type="number" step="0.01" value="0"></label>
+          </div>
+          <p class="help-text">Duty is calculated on machine value plus freight unless an override amount is entered. GST is calculated on the subtotal. Check the correct tax basis before issuing.</p>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="step">06</span><h2>Bank and registration details</h2></div>
+          <div class="form-grid">
+            <label class="full">Account name<input id="bankAccountName"></label>
+            <label class="full">Bank name<input id="bankName"></label>
+            <label>Account number<input id="bankAccountNumber"></label>
+            <label>IFSC code<input id="bankIfsc"></label>
+            <label class="full">Branch<input id="bankBranch"></label>
+            <label>City<input id="sellerCity"></label>
+            <label>IEC number<input id="iecNumber"></label>
+            <label>PAN<input id="sellerPan"></label>
+            <label>Seller GSTIN<input id="sellerGst"></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading section-heading-between">
+            <div><span class="step">07</span><h2>Terms and conditions</h2></div>
+            <button type="button" id="addTermBtn" class="button button-small button-outline">+ Add term</button>
+          </div>
+          <div id="termsEditor" class="terms-editor"></div>
+        </section>
+      </aside>
+
+      <section class="preview-panel panel">
+        <div class="preview-heading">
+          <div><span class="eyebrow">LIVE PREVIEW</span><h2>Performa Invoice</h2></div>
+          <span class="paper-label">A4 · Portrait</span>
+        </div>
+        <div class="preview-scroll">
+          <article id="invoicePaper" class="invoice-paper">
+            <h2 id="previewSellerHeading" class="invoice-company">SHIVAM TRADERS</h2>
+            <h3 class="invoice-title">PERFORMA INVOICE</h3>
+
+            <table class="invoice-table party-table">
+              <colgroup><col style="width:35%"><col style="width:34%"><col style="width:14%"><col style="width:17%"></colgroup>
+              <tbody>
+                <tr><th>SELLER DETAIL</th><th>BUYER DETAIL</th><th>QTN. NO.</th><td id="previewQuoteNo"></td></tr>
+                <tr><td id="previewSellerDetails" rowspan="5" class="multiline"></td><td id="previewBuyerName"></td><th>QTN. DATE</th><td id="previewQuoteDate"></td></tr>
+                <tr><td id="previewBuyerAddress" rowspan="4" class="multiline"></td><th>CONTACT PERSON</th><td id="previewContact"></td></tr>
+                <tr><th>MOBILE NO.</th><td id="previewBuyerMobile"></td></tr>
+                <tr><th>GST NO.</th><td id="previewBuyerGst"></td></tr>
+                <tr><th>HSN CODE</th><td id="previewHsn"></td></tr>
+              </tbody>
+            </table>
+
+            <table class="invoice-table goods-table">
+              <thead><tr><th class="col-model">MODEL NO.</th><th>DESCRIPTION OF GOODS</th><th class="col-qty">QTY.</th><th class="col-rate">BASIC PRICE (₹)</th><th class="col-total">TOTAL AMOUNT (₹)</th></tr></thead>
+              <tbody id="previewMachineRows"></tbody>
+              <tfoot><tr><th colspan="4" class="align-right">MACHINE TOTAL</th><th id="previewMachineTotal" class="align-right"></th></tr></tfoot>
+            </table>
+
+            <div class="invoice-bottom-grid">
+              <table class="invoice-table bank-table">
+                <tbody>
+                  <tr><th colspan="2">SELLER BANK DETAILS</th></tr>
+                  <tr><th>Account Name</th><td id="previewBankAccountName"></td></tr>
+                  <tr><th>Bank Name</th><td id="previewBankName"></td></tr>
+                  <tr><th>A/c No.</th><td id="previewBankAccountNumber"></td></tr>
+                  <tr><th>IFSC Code</th><td id="previewBankIfsc"></td></tr>
+                  <tr><th>Branch</th><td id="previewBankBranch"></td></tr>
+                  <tr><th>City</th><td id="previewSellerCity"></td></tr>
+                  <tr><th>IEC No.</th><td id="previewIec"></td></tr>
+                  <tr><th>PAN No.</th><td id="previewPan"></td></tr>
+                  <tr><th>GSTIN</th><td id="previewSellerGst"></td></tr>
+                </tbody>
+              </table>
+              <table class="invoice-table totals-table"><tbody id="previewTotals"></tbody></table>
+            </div>
+
+            <div class="amount-words"><strong>RUPEES IN WORDS:</strong> <span id="previewAmountWords"></span></div>
+            <section class="terms-print">
+              <h4>TERMS &amp; CONDITIONS</h4>
+              <div id="previewTerms"></div>
+            </section>
+            <div class="signature"><strong id="previewForCompany">For SHIVAM TRADERS</strong><span>Authorised Signatory</span></div>
+          </article>
+        </div>
+        <p class="preview-help">Select <b>Download PDF</b>, then choose <b>Save as PDF</b> in the print window.</p>
+      </section>
+    </main>
+    <footer class="app-footer">Drafts are stored locally in this browser. They do not automatically sync to other devices.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
