@@ -9,7 +9,7 @@ Keep all three files in the same folder. Open `index.html` in a modern browser.
 
 ## GitHub Pages
 Upload all three files to the root of a GitHub repository. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-
+okay
 ## PDF
 Click **Download PDF** and choose **Save as PDF** in the browser print dialog. Select A4 paper and 100% scale if prompted. Disable browser headers and footers for a clean invoice.
 
